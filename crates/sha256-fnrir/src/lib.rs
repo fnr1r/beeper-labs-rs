@@ -1,3 +1,4 @@
+#![doc = include_str!("../README.md")]
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::must_use_candidate)]
 
@@ -6,11 +7,14 @@ pub use binrw;
 
 pub use self::digest::Sha256Digest;
 
-mod cwrap;
+mod calc;
 pub mod digest;
+mod io;
 
 type Bytes = [u8; 32];
 type HexBytes = [u8; 64];
+
+const BUF_SIZE: usize = 0x100 * 0x400;
 
 #[cfg(feature = "binrw")]
 #[macro_export]

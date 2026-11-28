@@ -1,5 +1,5 @@
 use core::fmt::{Debug, Display, Formatter, LowerHex, Result as FmtResult, UpperHex};
-use std::io::{Read, Result as IoResult};
+use std::io::{BufRead, Read, Result as IoResult};
 
 use ascii::AsciiStr;
 #[cfg(feature = "binrw")]
@@ -10,9 +10,8 @@ use const_hex::{FromHexError, const_decode_to_array, encode_to_slice, encode_to_
 #[cfg(feature = "mmap")]
 use memmap2::{Mmap, MmapAsRawDesc};
 
-use crate::{Bytes, HexBytes, cwrap::sha256};
+use crate::{Bytes, HexBytes, calc::Sha256};
 
-#[rustfmt::skip]
 #[cfg_attr(feature = "binrw", binrw)]
 #[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[cfg_attr(feature = "const-default", derive(const_default::ConstDefault))]
@@ -31,7 +30,7 @@ impl Sha256Digest {
         }
     }
     pub fn csum(data: &[u8]) -> Self {
-        Self(sha256(data))
+        Self(Sha256::digest(data))
     }
     #[cfg(feature = "mmap")]
     pub fn csum_mmap(file: impl MmapAsRawDesc) -> IoResult<Self> {
@@ -39,10 +38,17 @@ impl Sha256Digest {
         let buf = unsafe { Mmap::map(file) }?;
         Ok(Self::csum(&buf))
     }
+    #[inline]
     pub fn csum_force_read(file: &mut impl Read) -> IoResult<Self> {
-        let mut buf = vec![];
-        file.read_to_end(&mut buf)?;
-        Ok(Self::csum(&buf))
+        Sha256::digest_force_read(file).map(Self)
+    }
+    #[inline]
+    pub fn csum_buf_read(file: &mut impl BufRead) -> IoResult<Self> {
+        Sha256::digest_buf_read(file).map(Self)
+    }
+    #[inline]
+    pub fn csum_read(file: &mut impl Read) -> IoResult<Self> {
+        Sha256::digest_read(file).map(Self)
     }
     fn as_hex_bytes(&self) -> HexBytes {
         let mut buf = [0; 64];
