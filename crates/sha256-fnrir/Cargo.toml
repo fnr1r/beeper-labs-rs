@@ -2,6 +2,8 @@
 name = "sha256-fnrir"
 version = "0.0.0"
 edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
 
 [dependencies]
 ascii = "1.1"
