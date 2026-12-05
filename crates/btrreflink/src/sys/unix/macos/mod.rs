@@ -17,7 +17,6 @@ mod oscstr;
 
 cfg_if! {
     if #[cfg(feature = "macos_hax")] {
-        mod fcntls;
         mod hacky;
         pub use self::hacky::reflink_ff;
     } else {

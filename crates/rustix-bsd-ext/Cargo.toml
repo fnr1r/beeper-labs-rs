@@ -1,0 +1,14 @@
+[package]
+name = "rustix-bsd-ext"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+errno = "0.3"
+libc = "0.2"
+rustix = "1"
+
+[lints]
+workspace = true

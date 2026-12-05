@@ -36,6 +36,10 @@ version = "1"
 features = ["fs"]
 optional = true
 
+[target.'cfg(target_os = "macos")'.dependencies.rustix-bsd-ext]
+path = "../rustix-bsd-ext"
+optional = true
+
 [target.'cfg(target_os = "windows")'.dependencies.win32ix]
 path = "../win32ix"
 
@@ -48,7 +52,7 @@ tracing = ["dep:tracing"]
 
 macos_dynlink = ["dep:libc", "controlflowtools/option"]
 macos_dynlink_eager = ["macos_dynlink", "dep:ctor"]
-macos_hax = ["dep:libc", "dep:rustix"]
+macos_hax = ["dep:rustix", "dep:rustix-bsd-ext"]
 
 [lints]
 workspace = true

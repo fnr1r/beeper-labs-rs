@@ -70,6 +70,7 @@ dependencies = [
  "easy-ext",
  "libc",
  "rustix",
+ "rustix-bsd-ext",
  "thiserror",
  "tracing",
  "win32ix",
@@ -467,6 +468,15 @@ dependencies = [
  "libc",
  "linux-raw-sys",
  "windows-sys",
+]
+
+[[package]]
+name = "rustix-bsd-ext"
+version = "0.0.0"
+dependencies = [
+ "errno",
+ "libc",
+ "rustix",
 ]
 
 [[package]]
