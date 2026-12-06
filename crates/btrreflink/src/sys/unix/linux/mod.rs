@@ -35,6 +35,11 @@ pub fn reflink_fd(src: FileRef, dstfd: DirRef, dst: &OsStr) -> Result {
     reflink_ff(src, &mut dst)
 }
 
+pub fn reflink_fp(src: FileRef, dst: &Path) -> Result {
+    let mut dst = File::create_new_at(CWD, dst.as_os_str())?;
+    reflink_ff(src, &mut dst)
+}
+
 pub fn reflink_dd(srcfd: DirRef, src: &OsStr, dstfd: DirRef, dst: &OsStr) -> Result {
     let mut src = File::read_at(srcfd, src)?;
     reflink_fd(&mut src, dstfd, dst)
@@ -42,6 +47,5 @@ pub fn reflink_dd(srcfd: DirRef, src: &OsStr, dstfd: DirRef, dst: &OsStr) -> Res
 
 pub fn reflink_pp(src: &Path, dst: &Path) -> Result {
     let mut src = File::read_at(CWD, src.as_os_str())?;
-    let mut dst = File::create_new_at(CWD, dst.as_os_str())?;
-    reflink_ff(&mut src, &mut dst)
+    reflink_fp(&mut src, dst)
 }

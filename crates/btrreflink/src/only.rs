@@ -39,6 +39,13 @@ pub fn reflink_fd(
 }
 
 #[inline]
+pub fn reflink_fp(mut src: impl AsFileRef, dst: impl AsFilePath) -> Result {
+    let src = src.as_file();
+    let dst = dst.as_ref();
+    Ok(crate::sys::reflink_fp(src, dst)?)
+}
+
+#[inline]
 pub fn reflink_dd(
     mut srcfd: impl AsDirRef,
     src: impl AsFileName,

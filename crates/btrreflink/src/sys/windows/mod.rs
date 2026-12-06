@@ -53,6 +53,11 @@ pub fn reflink_ff(src: FileRef, dst: FileRef) -> Result {
     reflink_inner(src, dst)
 }
 
+pub fn reflink_fp(src: FileRef, dst: &Path) -> Result {
+    let mut dst = File::create_new(dst)?;
+    reflink_ff(src, &mut dst)
+}
+
 pub fn reflink_pp(src: &Path, dst: &Path) -> Result {
     let mut src = File::open(src)?;
     let mut dst = File::create_new(dst)?;

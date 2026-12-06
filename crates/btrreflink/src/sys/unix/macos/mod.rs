@@ -3,6 +3,7 @@
 use std::{ffi::OsStr, os::fd::AsFd as _};
 
 use cfg_if::cfg_if;
+use rustix::fs::CWD;
 
 use self::{
     cfuncwrap::{clonefile, clonefileat, fclonefileat},
@@ -30,6 +31,10 @@ pub fn reflink_fd(srcfd: FileRef, dstfd: DirRef, dst: &OsStr) -> Result<()> {
     let dstfd = dstfd.as_fd();
     let dst = cstr(dst)?;
     fclonefileat(srcfd, dstfd, dst.as_ref())
+}
+
+pub fn reflink_fp(srcfd: FileRef, dst: &Path) -> Result<()> {
+    reflink_fd(srcfd, CWD, dst.as_ref())
 }
 
 pub fn reflink_dd(srcfd: DirRef, src: &OsStr, dstfd: DirRef, dst: &OsStr) -> Result<()> {

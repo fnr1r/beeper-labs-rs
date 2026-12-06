@@ -28,6 +28,11 @@ pub fn reflink_fd(_src: FileRef, _dstfd: DirRef, _dst: &OsStr) -> Result {
 }
 
 #[inline]
+pub fn reflink_fp(_srcfd: FileRef, _dst: &Path) -> Result<()> {
+    unsupported()
+}
+
+#[inline]
 pub fn reflink_dd(_srcfd: DirRef, _src: &OsStr, _dstfd: DirRef, _dst: &OsStr) -> Result {
     unsupported()
 }
