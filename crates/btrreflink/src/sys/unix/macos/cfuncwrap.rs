@@ -1,7 +1,7 @@
 use core::ffi::{CStr, c_int};
 use std::os::fd::{AsRawFd as _, BorrowedFd};
 
-use crate::{prelude::*, sys::unix::errno::errno};
+use crate::sys::unix::errno::{Result, ret};
 
 // const CLONE_NOFOLLOW: c_int = 0x0001;
 const CLONE_NOOWNERCOPY: c_int = 0x0002;
@@ -11,7 +11,7 @@ pub(super) fn clonefile(src: &CStr, dst: &CStr) -> Result {
     let src = src.as_ptr();
     let dst = dst.as_ptr();
     let flags = CLONE_NOOWNERCOPY;
-    errno(unsafe { clonefile(src, dst, flags) })
+    ret(unsafe { clonefile(src, dst, flags) })
 }
 
 pub(super) fn clonefileat(
@@ -26,7 +26,7 @@ pub(super) fn clonefileat(
     let dstfd = dstfd.as_raw_fd();
     let dst = dst.as_ptr();
     let flags = CLONE_NOOWNERCOPY;
-    errno(unsafe { clonefileat(srcfd, src, dstfd, dst, flags) })
+    ret(unsafe { clonefileat(srcfd, src, dstfd, dst, flags) })
 }
 
 pub(super) fn fclonefileat(srcfd: BorrowedFd<'_>, dstfd: BorrowedFd<'_>, dst: &CStr) -> Result {
@@ -35,5 +35,5 @@ pub(super) fn fclonefileat(srcfd: BorrowedFd<'_>, dstfd: BorrowedFd<'_>, dst: &C
     let dstfd = dstfd.as_raw_fd();
     let dst = dst.as_ptr();
     let flags = CLONE_NOOWNERCOPY;
-    errno(unsafe { fclonefileat(srcfd, dstfd, dst, flags) })
+    ret(unsafe { fclonefileat(srcfd, dstfd, dst, flags) })
 }

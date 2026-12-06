@@ -3,7 +3,12 @@
 #![allow(clippy::absolute_paths)]
 
 #[allow(unused_imports)]
-pub use self::{funcs::*, traits::*, types::*};
+pub use self::{
+    error::{Result, unsupported_err},
+    funcs::*,
+    traits::*,
+    types::*,
+};
 
 mod error;
 mod funcs;

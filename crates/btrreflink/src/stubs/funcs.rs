@@ -1,5 +1,7 @@
-use super::error::unsupported;
-use crate::prelude::*;
+use crate::{
+    prelude::*,
+    sys::{Result, unsupported},
+};
 
 pub const SUPPORTS_REFLINKS: Option<bool> = None;
 

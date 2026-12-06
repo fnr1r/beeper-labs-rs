@@ -8,6 +8,7 @@ use self::{
     cfuncwrap::{clonefile, clonefileat, fclonefileat},
     oscstr::cstr,
 };
+use super::Result;
 use crate::prelude::*;
 pub use crate::stubs::{is_reflink_supported, reflink_block};
 

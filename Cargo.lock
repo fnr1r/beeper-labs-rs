@@ -68,6 +68,7 @@ dependencies = [
  "ctor",
  "derive_more",
  "easy-ext",
+ "errno",
  "libc",
  "rustix",
  "rustix-bsd-ext",

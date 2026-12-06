@@ -6,12 +6,12 @@ use core::{
     ptr::NonNull,
     sync::atomic::{AtomicU8, AtomicUsize, Ordering},
 };
-use std::io::ErrorKind;
 
 use controlflowtools::exts::{CfBranchExt as _, OptionExt as _};
 use libc::{RTLD_DEFAULT, dlsym};
+use rustix::io::Errno;
 
-use crate::prelude::*;
+use crate::sys::unix::errno::{Result, errno_last_os_error};
 
 const STATUS_UNKNOWN: u8 = 0;
 const STATUS_UNSUPPORTED: u8 = 1;
@@ -26,10 +26,10 @@ fn get_cached_ptr(storage: &AtomicUsize) -> ControlFlow<Fun> {
     NonNull::new(storage.load(Ordering::Relaxed) as _).or_cont(())
 }
 
-fn get_cached_support() -> ControlFlow<Error, bool> {
+fn get_cached_support() -> ControlFlow<Errno, bool> {
     Continue(match CLONEFILE_SUPPORTED.load(Ordering::Relaxed) {
         STATUS_UNKNOWN => true,
-        STATUS_UNSUPPORTED => return Break(ErrorKind::Unsupported.into()),
+        STATUS_UNSUPPORTED => return Break(Errno::NOTSUP),
         STATUS_SUPPORTED => false,
         _ => unreachable!(),
     })
@@ -49,7 +49,7 @@ fn get_dlsym_ptr(symbol: &CStr, storage: &AtomicUsize, store_support: bool) -> R
         storage.store(ptr.addr().get(), Ordering::Relaxed);
         (Ok(ptr), STATUS_SUPPORTED)
     } else {
-        (Err(Error::last_os_error()), STATUS_UNSUPPORTED)
+        (Err(errno_last_os_error()), STATUS_UNSUPPORTED)
     };
     store_support.then(|| CLONEFILE_SUPPORTED.store(support, Ordering::Relaxed));
     res

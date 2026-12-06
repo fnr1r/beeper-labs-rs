@@ -7,7 +7,7 @@ use rustix::{
 };
 use rustix_bsd_ext::fcntls::fcntl_getpath;
 
-use super::cfuncwrap::fclonefileat;
+use super::{Result, cfuncwrap::fclonefileat};
 use crate::prelude::*;
 
 /// Hacky way to implement fd-to-fd reflink on macos

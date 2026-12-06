@@ -1,5 +1,11 @@
 use std::fs::File;
 
+pub use win32ix::core::Result;
+use win32ix::{
+    core::{Error, HResult},
+    foundation::ERROR_NOT_SUPPORTED,
+};
+
 pub use self::altfd::{AsDirRef, AsFileRef, DirRef, FileRef};
 use self::{
     blocked::reflink_block_internal, full::reflink_inner, refs::ClusterSize,
@@ -20,6 +26,11 @@ const KIB: u16 = 1024;
 const MIB: u32 = 1024 * KIB as u32;
 const GIB: u32 = 1024 * MIB;
 
+#[inline]
+pub(crate) fn unsupported_err() -> Error {
+    Error::from_hresult(HResult::from(ERROR_NOT_SUPPORTED))
+}
+
 pub fn reflink_block(
     src: FileRef,
     src_offset: u64,
@@ -27,22 +38,22 @@ pub fn reflink_block(
     dst_offset: u64,
     src_length: u64,
     cluster_size: Option<NonZeroU64>,
-) -> Result<()> {
-    Ok(reflink_block_internal(
+) -> Result {
+    reflink_block_internal(
         src,
         src_offset,
         dst,
         dst_offset,
         src_length,
         Some(ClusterSize::try_from(cluster_size)?),
-    )?)
+    )
 }
 
-pub fn reflink_ff(src: FileRef, dst: FileRef) -> Result<()> {
-    Ok(reflink_inner(src, dst)?)
+pub fn reflink_ff(src: FileRef, dst: FileRef) -> Result {
+    reflink_inner(src, dst)
 }
 
-pub fn reflink_pp(src: &Path, dst: &Path) -> Result<()> {
+pub fn reflink_pp(src: &Path, dst: &Path) -> Result {
     let mut src = File::open(src)?;
     let mut dst = File::create_new(dst)?;
     reflink_ff(&mut src, &mut dst)

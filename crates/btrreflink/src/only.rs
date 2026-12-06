@@ -11,19 +11,19 @@ pub fn reflink_block(
     src_length: u64,
     cluster_size: Option<NonZeroU64>,
 ) -> Result {
-    crate::sys::reflink_block(
+    Ok(crate::sys::reflink_block(
         src.as_file(),
         src_offset,
         dst.as_file(),
         dst_offset,
         src_length,
         cluster_size,
-    )
+    )?)
 }
 
 #[inline]
 pub fn reflink_ff(mut src: impl AsFileRef, mut dst: impl AsFileRef) -> Result {
-    crate::sys::reflink_ff(src.as_file(), dst.as_file())
+    Ok(crate::sys::reflink_ff(src.as_file(), dst.as_file())?)
 }
 
 #[inline]
@@ -35,7 +35,7 @@ pub fn reflink_fd(
     let src = src.as_file();
     let dstfd = dstfd.as_dir();
     let dst = dst.as_ref();
-    crate::sys::reflink_fd(src, dstfd, dst)
+    Ok(crate::sys::reflink_fd(src, dstfd, dst)?)
 }
 
 #[inline]
@@ -49,14 +49,14 @@ pub fn reflink_dd(
     let dst = dst.as_ref();
     let srcfd = srcfd.as_dir();
     let dstfd = dstfd.as_dir();
-    crate::sys::reflink_dd(srcfd, src, dstfd, dst)
+    Ok(crate::sys::reflink_dd(srcfd, src, dstfd, dst)?)
 }
 
 #[inline]
 pub fn reflink_pp(src: impl AsFilePath, dst: impl AsFilePath) -> Result {
     let src = src.as_ref();
     let dst = dst.as_ref();
-    crate::sys::reflink_pp(src, dst)
+    Ok(crate::sys::reflink_pp(src, dst)?)
 }
 
 #[inline]

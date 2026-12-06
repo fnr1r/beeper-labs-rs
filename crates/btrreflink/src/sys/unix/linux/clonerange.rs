@@ -6,7 +6,7 @@ use rustix::{
     ioctl::{Ioctl, IoctlOutput, Opcode, ioctl, opcode::write},
 };
 
-use crate::sys::unix::errno::errno;
+use crate::sys::unix::errno::ret;
 
 #[derive(Debug)]
 #[repr(C)]
@@ -30,7 +30,7 @@ unsafe impl Ioctl for FileCloneRange {
         out: IoctlOutput,
         _extract_output: *mut c_void,
     ) -> Result<Self::Output, Errno> {
-        errno(out).map_err(|e| Errno::from_io_error(&e).unwrap())
+        ret(out)
     }
 }
 

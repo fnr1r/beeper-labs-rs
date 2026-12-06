@@ -1,29 +1,26 @@
-use core::ffi::{c_int, c_uint};
-use std::io::{Error, ErrorKind};
+use core::ffi::c_int;
 
-use thiserror::Error;
+use errno::errno;
+use rustix::io::Errno;
 
-#[derive(Debug, Clone, Copy, Error)]
-#[error("syscall returned non -1 errno: {_0}")]
-#[repr(transparent)]
-struct InvalidErrno(c_int);
+#[expect(clippy::absolute_paths)]
+pub type Result<T = (), E = Errno> = core::result::Result<T, E>;
 
-impl From<InvalidErrno> for Error {
-    fn from(value: InvalidErrno) -> Self {
-        Self::new(ErrorKind::InvalidData, value)
+#[inline]
+pub(crate) fn errno_last_os_error() -> Errno {
+    Errno::from_raw_os_error(errno().0)
+}
+
+#[inline]
+pub(crate) fn ret(raw: c_int) -> Result<()> {
+    if raw == 0 {
+        Ok(())
+    } else {
+        Err(errno_last_os_error())
     }
 }
 
 #[inline]
-pub(crate) fn errnoval(ret: c_int) -> Result<c_uint, Error> {
-    Err(match ret {
-        -1 => Error::last_os_error(),
-        r if r < 0 => InvalidErrno(ret).into(),
-        _ => return Ok(ret.try_into().unwrap_or_else(|_| unreachable!())),
-    })
-}
-
-#[inline]
-pub(crate) fn errno(ret: c_int) -> Result<(), Error> {
-    errnoval(ret).map(drop)
+pub const fn unsupported_err() -> Errno {
+    Errno::NOTSUP
 }

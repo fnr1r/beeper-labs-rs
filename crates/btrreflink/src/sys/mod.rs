@@ -8,7 +8,13 @@ cfg_if! {
         mod windows;
         pub use self::windows::*;
     } else {
-        pub use crate::stubs::*;
+        pub use crate::stubs::{Result, *};
         use thiserror as _;
     }
+}
+
+#[cfg_attr(not(target_os = "windows"), expect(clippy::missing_const_for_fn))]
+#[inline]
+pub(crate) fn unsupported() -> Result {
+    Err(unsupported_err())
 }

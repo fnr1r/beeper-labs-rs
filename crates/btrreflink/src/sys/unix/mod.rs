@@ -1,6 +1,9 @@
 use cfg_if::cfg_if;
 
-pub use self::fd::{AsDirRef, AsFileRef, DirRef, FileRef};
+pub use self::{
+    errno::{Result, unsupported_err},
+    fd::{AsDirRef, AsFileRef, DirRef, FileRef},
+};
 pub use crate::stubs::{SUPPORTS_REFLINKS, can_reflink_pp};
 
 mod errno;
@@ -13,6 +16,7 @@ cfg_if! {
     } else if #[cfg(target_os = "macos")] {
         mod macos;
         pub use self::macos::*;
+        use thiserror as _;
     } else {
         pub use crate::stubs::*;
     }

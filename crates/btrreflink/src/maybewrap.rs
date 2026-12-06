@@ -16,6 +16,6 @@ fn maybe_unsupported<T>(res: Result<T>) -> ControlFlow<Result<T>, Error> {
 }
 
 #[inline]
-pub(super) fn implwrap<T>(res: Result<T>) -> ControlFlow<Result<T>> {
-    maybe_unsupported(res).map_continue(drop)
+pub(super) fn implwrap<T, E: Into<Error>>(res: Result<T, E>) -> ControlFlow<Result<T>> {
+    maybe_unsupported(res.map_err(Into::into)).map_continue(drop)
 }

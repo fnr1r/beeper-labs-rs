@@ -16,6 +16,9 @@ path = "../controlflowtools"
 default-features = false
 features = ["result"]
 
+[target.'cfg(unix)'.dependencies]
+errno = "0.3"
+
 [target.'cfg(target_os = "macos")'.dependencies]
 libc = { version = "0.2", optional = true }
 
@@ -34,7 +37,6 @@ features = ["fs", "pipe"]
 [target.'cfg(target_os = "macos")'.dependencies.rustix]
 version = "1"
 features = ["fs"]
-optional = true
 
 [target.'cfg(target_os = "macos")'.dependencies.rustix-bsd-ext]
 path = "../rustix-bsd-ext"
@@ -52,7 +54,7 @@ tracing = ["dep:tracing"]
 
 macos_dynlink = ["dep:libc", "controlflowtools/option"]
 macos_dynlink_eager = ["macos_dynlink", "dep:ctor"]
-macos_hax = ["dep:rustix", "dep:rustix-bsd-ext"]
+macos_hax = ["dep:rustix-bsd-ext"]
 
 [lints]
 workspace = true
