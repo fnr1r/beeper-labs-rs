@@ -16,8 +16,10 @@ cfg_if! {
     } else if #[cfg(target_os = "macos")] {
         mod macos;
         pub use self::macos::*;
-        use thiserror as _;
     } else {
         pub use crate::stubs::*;
     }
 }
+
+#[cfg(not(target_os = "linux"))]
+use thiserror as _;

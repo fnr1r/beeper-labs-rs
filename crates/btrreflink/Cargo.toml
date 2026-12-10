@@ -34,7 +34,7 @@ features = ["constructor"]
 version = "1"
 features = ["fs", "pipe"]
 
-[target.'cfg(target_os = "macos")'.dependencies.rustix]
+[target.'cfg(all(unix, not(target_os = "linux")))'.dependencies.rustix]
 version = "1"
 features = ["fs"]
 

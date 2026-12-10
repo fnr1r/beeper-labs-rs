@@ -11,6 +11,7 @@ pub(crate) fn errno_last_os_error() -> Errno {
     Errno::from_raw_os_error(errno().0)
 }
 
+#[cfg_attr(not(any(target_os = "linux", target_os = "macos")), expect(dead_code))]
 #[inline]
 pub(crate) fn ret(raw: c_int) -> Result<()> {
     if raw == 0 {
