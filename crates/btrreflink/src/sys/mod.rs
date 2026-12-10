@@ -9,7 +9,6 @@ cfg_if! {
         pub use self::windows::*;
     } else {
         pub use crate::stubs::{Result, *};
-        use thiserror as _;
     }
 }
 

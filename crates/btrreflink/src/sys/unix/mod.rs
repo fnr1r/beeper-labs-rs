@@ -20,6 +20,3 @@ cfg_if! {
         pub use crate::stubs::*;
     }
 }
-
-#[cfg(not(target_os = "linux"))]
-use thiserror as _;
