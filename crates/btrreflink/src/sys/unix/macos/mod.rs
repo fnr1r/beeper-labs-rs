@@ -4,6 +4,8 @@ use std::{ffi::OsStr, os::fd::AsFd as _};
 
 use cfg_if::cfg_if;
 use rustix::fs::CWD;
+#[cfg(feature = "tracing")]
+use tracing as _;
 
 use self::{
     cfuncwrap::{clonefile, clonefileat, fclonefileat},

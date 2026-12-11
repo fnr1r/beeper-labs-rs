@@ -9,6 +9,8 @@ cfg_if! {
         pub use self::windows::*;
     } else {
         pub use crate::stubs::{Result, *};
+        #[cfg(feature = "tracing")]
+        use tracing as _;
     }
 }
 

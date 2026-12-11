@@ -18,5 +18,7 @@ cfg_if! {
         pub use self::macos::*;
     } else {
         pub use crate::stubs::*;
+        #[cfg(feature = "tracing")]
+        use tracing as _;
     }
 }
