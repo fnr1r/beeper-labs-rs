@@ -1,7 +1,5 @@
 //! can't reflink from fds on macos
 
-use std::{ffi::OsStr, os::fd::AsFd as _};
-
 use cfg_if::cfg_if;
 use rustix::fs::CWD;
 #[cfg(feature = "tracing")]
@@ -10,14 +8,14 @@ use tracing as _;
 use self::{
     cfuncwrap::{clonefile, clonefileat, fclonefileat},
     oscstr::cstr,
+    prelude::*,
 };
-use super::Result;
-use crate::prelude::*;
 pub use crate::stubs::{is_reflink_supported, reflink_block};
 
 mod cfuncwrap;
 mod linking;
 mod oscstr;
+mod prelude;
 
 cfg_if! {
     if #[cfg(feature = "macos_hax")] {

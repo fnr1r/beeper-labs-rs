@@ -9,9 +9,8 @@ use core::{
 
 use controlflowtools::exts::{CfBranchExt as _, OptionExt as _};
 use libc::{RTLD_DEFAULT, dlsym};
-use rustix::io::Errno;
 
-use crate::sys::unix::errno::{Result, errno_last_os_error};
+use crate::sys::unix::{errno::errno_last_os_error, prelude::*};
 
 const STATUS_UNKNOWN: u8 = 0;
 const STATUS_UNSUPPORTED: u8 = 1;

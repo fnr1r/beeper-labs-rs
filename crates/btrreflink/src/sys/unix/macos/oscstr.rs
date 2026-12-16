@@ -1,11 +1,11 @@
 use core::ffi::{CStr, FromBytesWithNulError};
 use std::{
     borrow::Cow::{self, Borrowed, Owned},
-    ffi::{CString, OsStr},
+    ffi::CString,
     os::unix::ffi::OsStrExt as _,
 };
 
-use rustix::io::{Errno, Result};
+use super::prelude::*;
 
 pub(super) fn cstr(path: &OsStr) -> Result<Cow<'_, CStr>> {
     let path = path.as_bytes();

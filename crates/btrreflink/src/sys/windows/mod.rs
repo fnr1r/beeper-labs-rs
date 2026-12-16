@@ -1,17 +1,11 @@
-use std::fs::File;
-
 pub use win32ix::core::Result;
-use win32ix::{
-    core::{Error, HResult},
-    foundation::ERROR_NOT_SUPPORTED,
-};
+use win32ix::foundation::ERROR_NOT_SUPPORTED;
 
 pub use self::altfd::{AsDirRef, AsFileRef, DirRef, FileRef};
 use self::{
-    blocked::reflink_block_internal, full::reflink_inner, refs::ClusterSize,
+    blocked::reflink_block_internal, full::reflink_inner, prelude::*, refs::ClusterSize,
     support::check_reflink_support,
 };
-use crate::prelude::*;
 pub use crate::stubs::{SUPPORTS_REFLINKS, is_reflink_supported, reflink_dd, reflink_fd};
 
 mod altfd;
@@ -19,6 +13,7 @@ mod blocked;
 mod chkcluster;
 mod full;
 mod iter8ors;
+mod prelude;
 mod refs;
 mod support;
 

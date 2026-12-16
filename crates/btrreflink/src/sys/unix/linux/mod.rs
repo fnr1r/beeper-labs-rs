@@ -1,13 +1,10 @@
-use std::{fs::File, os::fd::AsFd as _};
-
 use rustix::fs::{CWD, ioctl_ficlone};
 
 pub use self::support::is_reflink_supported;
-use self::{clonerange::ioctl_ficlonerange, ufile::UnixFileExt as _};
-use super::Result;
-use crate::prelude::*;
+use self::{clonerange::ioctl_ficlonerange, prelude::*, ufile::UnixFileExt as _};
 
 mod clonerange;
+mod prelude;
 mod support;
 mod ufile;
 

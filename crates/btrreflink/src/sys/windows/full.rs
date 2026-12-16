@@ -1,11 +1,8 @@
 use std::os::windows::fs::MetadataExt as _;
 
-use win32ix::{
-    core::Result, storage::filesystem::FILE_ATTRIBUTE_SPARSE_FILE, system::ops::fsctl_set_sparse,
-};
+use win32ix::{storage::filesystem::FILE_ATTRIBUTE_SPARSE_FILE, system::ops::fsctl_set_sparse};
 
-use super::{blocked::reflink_block_internal, chkcluster::get_checked_cluster_size};
-use crate::prelude::*;
+use super::{blocked::reflink_block_internal, chkcluster::get_checked_cluster_size, prelude::*};
 
 const fn is_sparse(attrs: u32) -> bool {
     attrs & FILE_ATTRIBUTE_SPARSE_FILE.0 != 0

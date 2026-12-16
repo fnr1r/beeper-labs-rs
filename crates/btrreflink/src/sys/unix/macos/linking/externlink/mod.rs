@@ -1,7 +1,7 @@
 #![allow(clippy::unnecessary_wraps)]
 
 use super::prototypes::{self, Clonefile, ClonefileAt, FClonefileAt};
-use crate::sys::unix::errno::Result;
+use crate::sys::unix::prelude::*;
 
 mod cextern;
 

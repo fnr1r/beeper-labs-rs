@@ -1,10 +1,7 @@
-use std::{ffi::OsStr, fs::File, os::fd::BorrowedFd};
-
 use easy_ext::ext;
-use rustix::{
-    fs::{Mode, OFlags, openat},
-    io::Result,
-};
+use rustix::fs::{Mode, OFlags, openat};
+
+use super::prelude::*;
 
 #[derive(Debug, Clone)]
 pub(crate) struct OpenOptions {

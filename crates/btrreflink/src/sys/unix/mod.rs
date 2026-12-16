@@ -8,6 +8,7 @@ pub use crate::stubs::{SUPPORTS_REFLINKS, can_reflink_pp};
 
 mod errno;
 mod fd;
+mod prelude;
 
 cfg_if! {
     if #[cfg(target_os = "linux")] {

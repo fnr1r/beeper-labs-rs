@@ -1,14 +1,11 @@
 use std::os::windows::io::AsRawHandle;
 
-use win32ix::{
-    core::Result,
-    system::{
-        ioctl::{FsctlGetIntegrityInformation, FsctlSetIntegrityInformation},
-        ops::{fsctl_get_integrity_information, fsctl_set_integrity_information},
-    },
+use win32ix::system::{
+    ioctl::{FsctlGetIntegrityInformation, FsctlSetIntegrityInformation},
+    ops::{fsctl_get_integrity_information, fsctl_set_integrity_information},
 };
 
-use super::refs::ClusterSize;
+use super::{prelude::*, refs::ClusterSize};
 
 pub(super) const fn integrity_information_cvt(
     info: FsctlGetIntegrityInformation,

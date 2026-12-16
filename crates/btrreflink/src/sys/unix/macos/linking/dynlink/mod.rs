@@ -2,7 +2,7 @@ use core::sync::atomic::AtomicUsize;
 
 use self::dynld::funptr;
 use super::prototypes::{Clonefile, ClonefileAt, FClonefileAt};
-use crate::sys::unix::errno::Result;
+use crate::sys::unix::prelude::*;
 
 mod dynld;
 #[cfg(feature = "macos_dynlink_eager")]

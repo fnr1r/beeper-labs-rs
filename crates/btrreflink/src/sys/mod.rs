@@ -1,5 +1,7 @@
 use cfg_if::cfg_if;
 
+mod prelude;
+
 cfg_if! {
     if #[cfg(unix)] {
         mod unix;

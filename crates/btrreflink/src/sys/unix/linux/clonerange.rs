@@ -1,12 +1,9 @@
 use core::{ffi::c_void, ptr::from_mut};
-use std::os::fd::{AsRawFd as _, BorrowedFd};
+use std::os::fd::AsRawFd as _;
 
-use rustix::{
-    io::Errno,
-    ioctl::{Ioctl, IoctlOutput, Opcode, ioctl, opcode::write},
-};
+use rustix::ioctl::{Ioctl, IoctlOutput, Opcode, ioctl, opcode::write};
 
-use crate::sys::unix::errno::ret;
+use super::prelude::*;
 
 #[derive(Debug)]
 #[repr(C)]

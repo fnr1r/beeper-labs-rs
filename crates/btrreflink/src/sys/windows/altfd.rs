@@ -1,5 +1,4 @@
-use std::fs::File;
-
+use super::prelude::*;
 pub use crate::stubs::{AsDirRef, AsFileRef, DirRef};
 
 pub type FileRef<'a> = &'a mut File;

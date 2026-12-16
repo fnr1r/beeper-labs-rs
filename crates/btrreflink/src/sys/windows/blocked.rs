@@ -1,8 +1,6 @@
-use std::fs::File;
+use win32ix::system::ops::DuplicateExtentsToFileBuilder as Builder;
 
-use win32ix::{core::Result, system::ops::DuplicateExtentsToFileBuilder as Builder};
-
-use super::{iter8ors::iter_add, refs::ClusterSize};
+use super::{iter8ors::iter_add, prelude::*, refs::ClusterSize};
 
 // Must be smaller than 4GB; This is always a multiple of ClusterSize
 const MAX_BLOCK: u64 = 4 * super::GIB as u64;

@@ -1,8 +1,5 @@
 use win32ix::{
-    core::{
-        error::{Error, HResult, Result},
-        widestring::{U16CString, error::ContainsNul},
-    },
+    core::widestring::{U16CString, error::ContainsNul},
     foundation::ERROR_INVALID_PARAMETER,
     storage::filesystem::{
         get_volume_flags_w, get_volume_name_for_volume_mount_point_w, get_volume_path_name_w,
@@ -10,7 +7,7 @@ use win32ix::{
     system::system_services::FILE_SUPPORTS_BLOCK_REFCOUNTING,
 };
 
-use crate::prelude::*;
+use super::prelude::*;
 
 fn err_invalid_param(message: impl AsRef<str>) -> Error {
     Error::new(HResult::from(ERROR_INVALID_PARAMETER), message)

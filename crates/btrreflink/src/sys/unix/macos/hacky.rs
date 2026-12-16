@@ -1,5 +1,5 @@
 use core::mem::forget;
-use std::os::fd::{AsFd as _, AsRawFd as _, FromRawFd as _, OwnedFd};
+use std::os::fd::{AsRawFd as _, FromRawFd as _, OwnedFd};
 
 use rustix::{
     fs::{CWD, Mode, OFlags, fcntl_getfl, open, unlink},
@@ -7,8 +7,7 @@ use rustix::{
 };
 use rustix_bsd_ext::fcntls::fcntl_getpath;
 
-use super::{Result, cfuncwrap::fclonefileat};
-use crate::prelude::*;
+use super::{cfuncwrap::fclonefileat, prelude::*};
 
 /// Hacky way to implement fd-to-fd reflink on macos
 pub fn reflink_ff(src: FileRef, dst: FileRef) -> Result {
