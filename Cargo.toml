@@ -5,6 +5,7 @@ members = [
     "crates/iter-retry",
     "crates/rustix-bsd-ext",
     "crates/sha256-fnrir",
+    "crates/vec-map-fnrir",
     "crates/win32ix",
 ]
 resolver = "2"
