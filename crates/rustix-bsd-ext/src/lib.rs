@@ -5,11 +5,7 @@
     target_os = "dragonfly",
     target_os = "macos",
 ))]
-#![allow(
-    clippy::missing_errors_doc,
-    clippy::std_instead_of_alloc,
-    clippy::undocumented_unsafe_blocks
-)]
+#![allow(clippy::missing_errors_doc, clippy::undocumented_unsafe_blocks)]
 
 #[cfg(not(any(target_os = "netbsd", target_os = "macos")))]
 use libc as _;

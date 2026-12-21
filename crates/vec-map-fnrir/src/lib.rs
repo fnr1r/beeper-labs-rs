@@ -1,9 +1,5 @@
 //! so I saw `Vec::map` on Zulip and thought it'd be a fun thing to implement
-#![allow(
-    clippy::missing_errors_doc,
-    clippy::std_instead_of_alloc,
-    clippy::undocumented_unsafe_blocks
-)]
+#![allow(clippy::missing_errors_doc, clippy::undocumented_unsafe_blocks)]
 
 use core::{alloc::Layout, marker::PhantomData, mem::forget, ops::Range, ptr::null_mut};
 use std::alloc::dealloc;
